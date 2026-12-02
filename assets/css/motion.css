@@ -382,7 +382,21 @@
   transition: transform .5s var(--ease-out);
 }
 .branch-card:hover::after { transform: scaleX(1); }
-.branch-card .status { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; font-size: .72rem; flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; }
+/* The status pill shares a wrapping flex row with the city name. It must be
+   allowed to shrink and wrap rather than truncate, otherwise "Open · till
+   6:00 PM" is cut off on narrow cards. */
+.branch-card .status {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .72rem;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.branch-card .card-body > .d-flex > .card-title { flex: 1 1 auto; min-width: 0; }
 .branch-card .card-body > .d-flex { flex-wrap: wrap; }
 .branch-card .card-title { font-size: 1.02rem; }
 .branch-card .status.open::first-letter { animation: status-blink 2s ease-in-out infinite; }

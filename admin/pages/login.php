@@ -11,9 +11,9 @@ $logoLight = setting('logo_light', 'assets/images/logo-light.svg');
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin Login · <?= e(setting('site_name', 'Softrings Group')) ?></title>
 <link rel="icon" type="image/svg+xml" href="<?= e(img_src(setting('favicon', 'assets/images/favicon.svg'))) ?>">
-<link rel="stylesheet" href="<?= e(asset('assets/css/bootstrap.min.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset_versioned('assets/css/bootstrap.min.css')) ?>">
 <?= theme_style_tag() ?>
-<link rel="stylesheet" href="<?= e(asset('assets/css/admin.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset_versioned('assets/css/admin.css')) ?>">
 </head>
 <body>
 <div class="login-wrap">
