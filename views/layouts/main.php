@@ -56,11 +56,12 @@ $nav = [
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($metaTitle) ?></title>
 <meta name="description" content="<?= e($metaDesc) ?>">
-<link rel="canonical" href="<?= e(url(current_path())) ?>">
+<link rel="canonical" href="<?= e(absolute_url(current_path())) ?>">
 <meta property="og:title" content="<?= e($metaTitle) ?>">
 <meta property="og:description" content="<?= e($metaDesc) ?>">
 <meta property="og:type" content="website">
-<meta property="og:image" content="<?= e(img_src($ogImage)) ?>">
+<meta property="og:image" content="<?= e(absolute_url(img_src($ogImage))) ?>">
+<meta property="og:url" content="<?= e(absolute_url(current_path())) ?>">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="<?= e(img_src($favicon)) ?>">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="<?= e(asset('assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2')) ?>">
