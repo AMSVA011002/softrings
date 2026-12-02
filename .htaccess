@@ -1,0 +1,14 @@
+# Softrings Group of Companies — Apache routing
+# Front-controller for the public site and the admin dashboard.
+
+RewriteEngine On
+
+# Do not rewrite real files or directories (assets, uploads, etc.)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Admin area -> admin/index.php
+RewriteRule ^admin/(.*)$ admin/index.php [QSA,L]
+
+# Everything else -> index.php (public front controller)
+RewriteRule ^(.*)$ index.php [QSA,L]
