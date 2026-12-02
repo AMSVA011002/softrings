@@ -128,9 +128,13 @@ location / {
 location /admin {
     try_files $uri $uri/ /admin/index.php?$query_string;
 }
+# Safe because asset() appends ?v=<filemtime>: a changed file gets a new URL.
 location ~ ^/(assets|uploads)/ {
     expires 1y;
     add_header Cache-Control "public, immutable";
+    # If you ever disable the ?v= fingerprint, change this to
+    #   add_header Cache-Control "public, max-age=0, must-revalidate";
+    # otherwise visitors keep an old stylesheet for a year after a deploy.
 }
 ```
 
@@ -271,7 +275,13 @@ tools/lint.php            Token-based PHP syntax checker
   dashboard can turn it off globally.
 * Images ship as `<picture>` with WebP sources and lazy loading; only the first hero
   image loads eagerly with `fetchpriority="high"`.
-* Static assets send `Cache-Control: immutable`; HTML is revalidated.
+* Static assets are safe to cache for a year because `asset_versioned()` puts the
+  file's modification time in the URL (`site.css?v=1796199129`); bump the file and
+  every browser fetches the new copy. HTML is always revalidated.
+* **If you turn off the `?v=` fingerprint, switch assets to
+  `Cache-Control: public, max-age=0, must-revalidate`.** Otherwise a visitor who
+  cached an old stylesheet keeps the old layout for a year — the single most
+  confusing failure mode when verifying responsive fixes.
 * No jQuery, no icon font, no CSS framework beyond Bootstrap's grid/components.
 
 ---
