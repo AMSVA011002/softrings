@@ -64,11 +64,11 @@ $nav = [
 <meta property="og:url" content="<?= e(absolute_url(current_path())) ?>">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="<?= e(img_src($favicon)) ?>">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="<?= e(asset('assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2')) ?>">
-<link rel="stylesheet" href="<?= e(asset('assets/css/bootstrap.min.css')) ?>">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="<?= e(asset_versioned('assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2')) ?>">
+<link rel="stylesheet" href="<?= e(asset_versioned('assets/css/bootstrap.min.css')) ?>">
 <?= theme_style_tag() ?>
-<link rel="stylesheet" href="<?= e(asset('assets/css/site.css')) ?>">
-<link rel="stylesheet" href="<?= e(asset('assets/css/motion.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset_versioned('assets/css/site.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset_versioned('assets/css/motion.css')) ?>">
 <?php if ($ga !== ''): ?>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=<?= e($ga) ?>"></script>
@@ -264,8 +264,8 @@ if ($marqueeItems): ?>
 
 <button class="back-to-top" id="backToTop" aria-label="Back to top"><?= icon('arrow-up', '', 20) ?></button>
 
-<script src="<?= e(asset('assets/js/bootstrap.bundle.min.js')) ?>" defer></script>
-<script src="<?= e(asset('assets/js/site.js')) ?>" defer></script>
-<script src="<?= e(asset('assets/js/motion.js')) ?>" defer></script>
+<script src="<?= e(asset_versioned('assets/js/bootstrap.bundle.min.js')) ?>" defer></script>
+<script src="<?= e(asset_versioned('assets/js/site.js')) ?>" defer></script>
+<script src="<?= e(asset_versioned('assets/js/motion.js')) ?>" defer></script>
 </body>
 </html>

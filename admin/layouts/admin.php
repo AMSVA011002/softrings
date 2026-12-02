@@ -37,10 +37,10 @@ $menu = [
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($title) ?> · Admin · <?= e($siteName) ?></title>
 <link rel="icon" type="image/svg+xml" href="<?= e(img_src(setting('favicon', 'assets/images/favicon.svg'))) ?>">
-<link rel="stylesheet" href="<?= e(asset('assets/css/bootstrap.min.css')) ?>">
-<link rel="stylesheet" href="<?= e(asset('assets/js/vendor/quill/quill.snow.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset_versioned('assets/css/bootstrap.min.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset_versioned('assets/js/vendor/quill/quill.snow.css')) ?>">
 <?= theme_style_tag() ?>
-<link rel="stylesheet" href="<?= e(asset('assets/css/admin.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset_versioned('assets/css/admin.css')) ?>">
 </head>
 <body>
 <div class="admin-shell">
@@ -93,8 +93,8 @@ $menu = [
   </div>
 </div>
 
-<script src="<?= e(asset('assets/js/bootstrap.bundle.min.js')) ?>" defer></script>
-<script src="<?= e(asset('assets/js/vendor/quill/quill.js')) ?>" defer></script>
-<script src="<?= e(asset('assets/js/admin.js')) ?>" defer></script>
+<script src="<?= e(asset_versioned('assets/js/bootstrap.bundle.min.js')) ?>" defer></script>
+<script src="<?= e(asset_versioned('assets/js/vendor/quill/quill.js')) ?>" defer></script>
+<script src="<?= e(asset_versioned('assets/js/admin.js')) ?>" defer></script>
 </body>
 </html>

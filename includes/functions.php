@@ -162,6 +162,31 @@ function asset(string $path): string
     return url(ltrim($path, '/'));
 }
 
+/**
+ * Fingerprinted URL for a static asset.
+ *
+ * Appends ?v=<mtime> so a browser (or CDN) that cached an old stylesheet is
+ * forced to fetch the new one as soon as the file changes. Without this, assets
+ * served with a long max-age keep showing stale CSS long after a deploy.
+ */
+function asset_versioned(string $path): string
+{
+    $path = ltrim($path, '/');
+    $url = asset($path);
+
+    if (preg_match('#^https?://#i', $url) && !str_starts_with($url, base_url())) {
+        return $url; // third-party asset, nothing to fingerprint
+    }
+
+    $file = dirname(__DIR__) . '/' . $path;
+    if (!is_file($file)) {
+        return $url;
+    }
+
+    $stamp = (string) filemtime($file);
+    return $url . (str_contains($url, '?') ? '&' : '?') . 'v=' . $stamp;
+}
+
 function redirect(string $path): void
 {
     header('Location: ' . url($path));

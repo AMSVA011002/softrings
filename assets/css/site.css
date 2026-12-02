@@ -16,6 +16,52 @@
 
 html { scroll-behavior: smooth; }
 
+/* ------------------------------------------------------------------ */
+/* Horizontal overflow containment                                     */
+/* ------------------------------------------------------------------ */
+/*
+ * Decorative layers (floating orbs, oversized hero media, split-letter
+ * headlines) deliberately paint past their containers. Without a clip on the
+ * root they widen the document and let any device swipe the whole page
+ * sideways. `clip` is preferred because, unlike `hidden`, it does not turn the
+ * element into a scroll container; `hidden` is the fallback for older engines.
+ */
+html,
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Fluid media should never be the reason a layout breaks out of its column. */
+img,
+svg,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+/* Bootstrap gutters are sized for a 16px container padding, but .g-5 pulls
+   -24px each side while .container only pads 12px, which bleeds 12px per edge
+   on every phone. Cap the horizontal gutter below the lg breakpoint. */
+@media (max-width: 991.98px) {
+  .row.g-5 {
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 1.5rem;
+  }
+}
+
+/* Long words, URLs and reference codes must wrap instead of stretching a
+   column on a narrow screen. */
+.section-title,
+.display-1,
+.display-2,
+.display-3,
+h1, h2, h3 {
+  overflow-wrap: break-word;
+}
+
 body {
   font-family: var(--font-body);
   color: var(--text);
@@ -236,8 +282,15 @@ img { max-width: 100%; height: auto; }
 .hero .carousel-indicators { bottom: 1.4rem; }
 .hero .carousel-indicators [data-bs-target] {
   width: 2.2rem; height: 4px; border-radius: 4px; opacity: .45; border: 0;
+  /* The bar stays 4px tall, but the tappable area is padded out to ~28px so it
+     is reachable with a thumb. background-clip keeps the painted bar thin. */
+  padding: 12px 0;
+  margin-block: 0;
+  background-clip: content-box;
+  box-sizing: content-box;
 }
-.hero .carousel-indicators .active { opacity: 1; background: var(--accent); }
+.hero .carousel-indicators .active { opacity: 1; }
+.hero .carousel-indicators .active[data-bs-target] { background-color: var(--accent); }
 .hero .carousel-control-prev, .hero .carousel-control-next { width: 6%; opacity: .7; }
 .hero .carousel-control-prev:hover, .hero .carousel-control-next:hover { opacity: 1; }
 
