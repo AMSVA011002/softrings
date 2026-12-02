@@ -114,15 +114,47 @@ function set_setting(string $key, ?string $value): void
  * URLs & routing
  * ---------------------------------------------------------------------- */
 
+/**
+ * Absolute base URL for canonical/OG tags and outbound links.
+ *
+ * Returns '' when no APP_URL is configured, in which case callers should fall
+ * back to a request-relative URL.
+ */
+function base_url(): string
+{
+    $configured = rtrim((string) (app_config()['app']['url'] ?? ''), '/');
+    if ($configured !== '') {
+        return $configured;
+    }
+    // Respect reverse proxies (preview sandboxes, load balancers, CDNs) that
+    // terminate TLS before the request reaches PHP.
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    $host = $_SERVER['HTTP_HOST'] ?? ($_SERVER['SERVER_NAME'] ?? 'localhost');
+    return ($https ? 'https' : 'http') . '://' . $host;
+}
+
+/**
+ * Site-relative URL for links, assets and redirects.
+ *
+ * Always starts with a single "/" so the browser resolves it against whatever
+ * host served the page. That keeps the app working behind preview proxies,
+ * custom domains and sub-directory deployments without reconfiguration.
+ */
 function url(string $path = ''): string
 {
-    $base = rtrim((string) (app_config()['app']['url'] ?? ''), '/');
-    if ($base === '') {
-        $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-        $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-        $base = $scheme . '://' . $host;
+    $configured = rtrim((string) (app_config()['app']['url'] ?? ''), '/');
+    $path = '/' . ltrim($path, '/');
+    if ($configured !== '') {
+        return $configured . $path;
     }
-    return $base . '/' . ltrim($path, '/');
+    return $path;
+}
+
+/** Fully-qualified URL — only for canonical, Open Graph and email links. */
+function absolute_url(string $path = ''): string
+{
+    return base_url() . '/' . ltrim($path, '/');
 }
 
 function asset(string $path): string
@@ -298,7 +330,8 @@ function img_src(string $path): string
     if ($path === '') {
         return '';
     }
-    if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '/')) {
+    // Already absolute, protocol-relative or site-relative — leave untouched.
+    if (preg_match('#^(https?:)?//#', $path) || str_starts_with($path, '/')) {
         return $path;
     }
     return asset($path);
