@@ -79,7 +79,8 @@
 
     if (header) {
       header.classList.toggle('is-scrolled', y > 12);
-      if (cfg.stickyNav) {
+      /* Never tuck the header while the mobile drawer is open */
+      if (cfg.stickyNav && !doc.body.classList.contains('offcanvas-open')) {
         var goingDown = y > lastY + 4;
         var nearTop = y < 140;
         header.classList.toggle('is-tucked', goingDown && !nearTop);

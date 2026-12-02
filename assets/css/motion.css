@@ -131,10 +131,9 @@
 
 .site-header {
   transition: transform .45s var(--ease-out), background .3s ease, box-shadow .3s ease;
-  will-change: transform;
 }
 .site-header.is-scrolled {
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  background: var(--bg);
   box-shadow: 0 10px 30px rgba(7, 22, 46, .10);
 }
 .site-header.is-tucked { transform: translateY(-100%); }

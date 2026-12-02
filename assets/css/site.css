@@ -106,9 +106,7 @@ img { max-width: 100%; height: auto; }
 #live-clock { font-variant-numeric: tabular-nums; opacity: .9; }
 
 .site-header {
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
 }
@@ -139,10 +137,76 @@ img { max-width: 100%; height: auto; }
 .navbar-toggler:focus { box-shadow: none; }
 
 @media (max-width: 991.98px) {
-  .offcanvas { background: var(--bg); }
   .navbar-nav .nav-link { padding: .7rem 0; border-radius: 0; }
   .navbar-nav .nav-link.active::after { left: 0; right: auto; width: 3px; height: 1.1em; bottom: auto; top: .7rem; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Mobile navigation drawer                                            */
+/* ------------------------------------------------------------------ */
+
+/* Drawer styling applies on mobile only. From 992px up Bootstrap turns the
+   same element into the static desktop nav, so none of this may leak there. */
+@media (max-width: 991.98px) {
+  .mobile-nav {
+    /* Bootstrap gives .offcanvas `width: auto !important`, so the drawer is
+       sized through its custom property instead of `width`. */
+    --bs-offcanvas-width: min(86vw, 340px);
+    --bs-offcanvas-bg: var(--bg);
+    --bs-offcanvas-color: var(--text);
+    background: var(--bg);
+    border-left: 1px solid var(--border);
+    box-shadow: -18px 0 40px rgba(7, 22, 46, .16);
+    z-index: 1040;
+    /* Stop above the fixed mobile action bar instead of running underneath it,
+       so the last contact row is never obscured. */
+    height: auto;
+    bottom: var(--mobile-cta-h, 4.1rem);
+  }
+  .mobile-nav .offcanvas-header {
+    min-height: var(--header-h);
+    padding-inline: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-nav .offcanvas-body {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.25rem;
+  }
+  .mobile-nav .navbar-nav { width: 100%; margin: 0; }
+  /* Breathing room at the end of the scroll so the fixed action bar never
+     covers the last contact row. */
+  .mobile-nav .offcanvas-body::after {
+    content: "";
+    flex: none;
+    height: 1.25rem;
+  }
+  .offcanvas-backdrop { z-index: 1035; }
+  body.offcanvas-open { overflow: hidden; }
+}
+
+.mobile-nav__contact { display: none; }
+@media (max-width: 991.98px) {
+  .mobile-nav__contact {
+    display: grid;
+    gap: .55rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+}
+.mobile-nav__row {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  font-size: .82rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.mobile-nav__row .icon { color: var(--brand); flex: none; margin-top: .1rem; }
+.mobile-nav__row:hover { color: var(--brand); text-decoration: none; }
+.mobile-nav__row--static:hover { color: var(--text-muted); }
 
 /* ------------------------------------------------------------------ */
 /* Hero                                                                */
