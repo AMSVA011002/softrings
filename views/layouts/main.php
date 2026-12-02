@@ -126,7 +126,18 @@ $nav = [
       <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteNav" aria-controls="siteNav" aria-label="Open menu">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <div class="offcanvas offcanvas-end" tabindex="-1" id="siteNav" aria-labelledby="siteNavLabel">
+      <?php
+      /*
+       * This drawer must stay inside .navbar-expand-lg. Bootstrap makes it a
+       * static, inline nav at >= 992px (that is what gives desktop its menu),
+       * and a fixed panel below that. It previously rendered as a 76px strip
+       * on phones because the header carried backdrop-filter, and a filtered
+       * ancestor becomes the containing block for position:fixed children.
+       * The header therefore uses a solid background, and the drawer must not
+       * be moved out of the navbar.
+       */
+      ?>
+      <div class="offcanvas offcanvas-end mobile-nav" tabindex="-1" id="siteNav" aria-labelledby="siteNavLabel">
         <div class="offcanvas-header">
           <span id="siteNavLabel" class="offcanvas-title fw-bold">Menu</span>
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
@@ -137,9 +148,14 @@ $nav = [
             <li class="nav-item"><a class="nav-link<?= is_active($item['href']) ? ' active' : '' ?>" href="<?= e(url($item['href'])) ?>"><?= e($item['label']) ?></a></li>
             <?php endforeach; ?>
             <?php if ($softdealzOn): ?>
-            <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-accent btn-sm" href="<?= e($softdealzUrl) ?>" target="_blank" rel="noopener"><?= icon('shopping-bag', '', 16) ?> Shop softdealz.lk</a></li>
+            <li class="nav-item mt-3 mt-lg-0 ms-lg-2"><a class="btn btn-accent btn-sm" href="<?= e($softdealzUrl) ?>" target="_blank" rel="noopener"><?= icon('shopping-bag', '', 16) ?> Shop softdealz.lk</a></li>
             <?php endif; ?>
           </ul>
+          <div class="mobile-nav__contact">
+            <a class="mobile-nav__row" href="tel:<?= e(preg_replace('/\s+/', '', $hotline)) ?>"><?= icon('phone', '', 18) ?><span><?= e($hotline) ?></span></a>
+            <a class="mobile-nav__row" href="mailto:<?= e($email) ?>"><?= icon('mail', '', 18) ?><span><?= e($email) ?></span></a>
+            <p class="mobile-nav__row mobile-nav__row--static"><?= icon('map-pin', '', 18) ?><span><?= e($address) ?></span></p>
+          </div>
         </div>
       </div>
     </div>
